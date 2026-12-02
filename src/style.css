@@ -73,8 +73,9 @@ textarea {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--ink);
-  opacity: 0.16;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(7, 24, 53, 0.35);
+  opacity: 1;
   animation: fall linear infinite;
 }
 
@@ -675,6 +676,192 @@ textarea:focus {
   line-height: 1.4;
 }
 
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.note-ask {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.note-help {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.envelope {
+  position: relative;
+  width: 72px;
+  height: 48px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #071835;
+  cursor: pointer;
+  perspective: 180px;
+  box-shadow: 0 6px 14px rgba(7, 24, 53, 0.16);
+  animation: envelope-wobble 5.5s ease-in-out infinite;
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.flap {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  background: #1b2152;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+}
+
+.pocket {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  background: #0a1a30;
+  clip-path: polygon(0 100%, 50% 18%, 100% 100%);
+}
+
+.wax {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+}
+
+.wax i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ff6a1a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.seal-bits {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.seal-bits i {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 1px;
+  background: #ff6a1a;
+  opacity: 0;
+}
+
+.seal-bits i:nth-child(1) { --dx: -16px; --dy: -12px; }
+.seal-bits i:nth-child(2) { --dx: 14px; --dy: -10px; }
+.seal-bits i:nth-child(3) { --dx: -10px; --dy: 8px; }
+.seal-bits i:nth-child(4) { --dx: 12px; --dy: 10px; }
+
+.note-field.is-open .envelope {
+  animation: none;
+}
+
+.note-field.is-open .flap {
+  transform: rotateX(-168deg);
+}
+
+.note-field.is-open .wax i:first-child {
+  transform: translate(-8px, -5px) rotate(-16deg);
+  opacity: 0;
+}
+
+.note-field.is-open .wax i:last-child {
+  transform: translate(8px, 4px) rotate(18deg);
+  opacity: 0;
+}
+
+.note-field.is-open .seal-bits i {
+  animation: seal-bit 0.45s ease forwards;
+}
+
+@keyframes envelope-wobble {
+  0%, 78%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-4deg); }
+  86% { transform: rotate(3.5deg); }
+  90% { transform: rotate(-2deg); }
+}
+
+@keyframes seal-bit {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+.note-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease;
+}
+
+.note-field.is-open .note-reveal {
+  grid-template-rows: 1fr;
+}
+
+.note-reveal > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.note-card {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fbf6ec;
+  border: 1px solid #eadcc4;
+  box-shadow: 0 8px 18px rgba(7, 24, 53, 0.06);
+}
+
+.note-field.is-open .note-card {
+  animation: note-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.note-card textarea {
+  min-height: 72px;
+  background: transparent;
+  border-color: #e4d3b4;
+}
+
+@keyframes note-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (hover: hover) {
+  .envelope:hover {
+    animation: none;
+    transform: translateY(-4px);
+  }
+}
+
 .error {
   margin: 6px 0 0;
   color: var(--destructive);
@@ -843,6 +1030,128 @@ textarea:focus {
   }
 }
 
+.snowman {
+  position: fixed;
+  z-index: 4;
+  width: 108px;
+  left: -150px;
+  top: 36vh;
+  pointer-events: none;
+  transition: left 0.45s ease, top 0.4s ease, width 0.4s ease, bottom 0.4s ease;
+}
+
+.snowman-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.snowman .arm {
+  transform-box: view-box;
+  transform-origin: 58px 66px;
+  transform: rotate(12deg);
+  transition: transform 0.32s ease;
+}
+
+body.is-throwing .snowman {
+  /* left and top are set beside the cracker when the throw starts */
+}
+
+body.windup .snowman .arm {
+  transform: rotate(-62deg);
+}
+
+body.release .snowman .arm {
+  transform: rotate(36deg);
+  transition-duration: 0.12s;
+}
+
+body.snowman-rest .snowman {
+  left: 12px;
+  top: auto;
+  bottom: 12px;
+  width: 70px;
+}
+
+body.snowman-rest .snowman .arm {
+  animation: snowman-wave 5.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes snowman-wave {
+  0%, 72%, 100% { transform: rotate(12deg); }
+  82% { transform: rotate(-28deg); }
+  90% { transform: rotate(8deg); }
+}
+
+.snowball {
+  position: fixed;
+  z-index: 6;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #071835;
+  box-shadow: 0 2px 4px rgba(7, 24, 53, 0.15);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.snowball.fly {
+  animation: ball-fly 0.55s linear forwards;
+}
+
+@keyframes ball-fly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  85% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(0.85); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); }
+}
+
+.mute {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(7, 24, 53, 0.08);
+}
+
+.mute svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mute.is-muted {
+  color: var(--muted);
+}
+
+.mute.is-muted .mute-waves {
+  opacity: 0;
+}
+
+.mute:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  body.snowman-rest .snowman {
+    top: 8px;
+    bottom: auto;
+    width: 52px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -851,7 +1160,16 @@ textarea:focus {
     transition: none !important;
   }
 
-  .snow {
-    display: none;
+  .snow li {
+    animation: none;
   }
+
+  .note-field.is-open .note-card {
+    animation: note-fade 0.2s ease both !important;
+  }
+}
+
+@keyframes note-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

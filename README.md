@@ -1,6 +1,6 @@
 # AA Xmas '26
 
-A one-page RSVP for the AA Network Technologies Christmas party. The page is a single cracker: pull it (click, tap, or drag) and the RSVP is inside.
+A one-page RSVP for the AA Network Technologies Christmas party. Tap the cracker and a snowman throws the opening snowball. The RSVP is inside.
 
 Responses post straight from the browser into the existing Google Form, which lands them in its linked sheet. There is no backend.
 
@@ -26,6 +26,12 @@ This writes a static site to `dist/`. Upload that folder to any static host (Net
 Asset paths are relative, so `dist/` can be served from a subpath as well as from the domain root.
 
 `npm run verify` checks the Google Form payload mapping locally. It does not contact Google.
+
+## Music
+
+The background carol is “Jingle Bells” by Kevin MacLeod (incompetech.com), an instrumental arrangement. It is licensed under [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). The file bundled here, `public/jingle-bells.mp3`, is that recording converted to a smaller mono MP3. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jingle_Bells_(90bpm)_(Kevin_MacLeod)_(ISRC_USUAN1100187).oga).
+
+Music starts on the first tap, at low volume, and loops. The corner button mutes it, and that choice is remembered in this browser.
 
 ## RSVP fields
 

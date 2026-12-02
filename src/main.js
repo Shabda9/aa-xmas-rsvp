@@ -23,6 +23,7 @@ wireCracker();
 wireRadios(document.getElementById("coming-chips"), { allowOff: false });
 wireRadios(document.getElementById("plus-chips"), { allowOff: true, onChange: syncPlus });
 wireMore();
+wireEnvelope();
 form.addEventListener("submit", onSubmit);
 form.addEventListener("input", (event) => {
   const field = event.target.closest("[data-field]");
@@ -54,6 +55,10 @@ let startX = 0;
 function wireCracker() {
   cracker.addEventListener("pointerdown", (event) => {
     if (opened || (event.button !== undefined && event.button !== 0)) return;
+    if (throwing) {
+      skipThrow();
+      return;
+    }
     pulling = true;
     maxPull = 0;
     startX = event.clientX;
@@ -75,9 +80,162 @@ function wireCracker() {
     if (opened) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
+    if (throwing) {
+      skipThrow();
+      return;
+    }
     tensionThenOpen();
   });
 }
+
+let throwing = false;
+let throwToken = 0;
+let throwStartedAt = 0;
+
+function requestOpen() {
+  if (opened) return;
+  startCarol();
+  if (reduced) {
+    parkSnowman();
+    openCracker();
+    return;
+  }
+  if (throwing) {
+    skipThrow();
+    return;
+  }
+  startThrow();
+}
+
+function startThrow() {
+  throwing = true;
+  throwStartedAt = performance.now();
+  const token = ++throwToken;
+  const man = document.getElementById("snowman");
+  const spot = cracker.getBoundingClientRect();
+  const top = Math.max(8, spot.top + spot.height / 2 - 90);
+  man.style.top = `${top}px`;
+  man.style.left = `${spot.left - 240}px`;
+  document.body.classList.add("is-throwing");
+  requestAnimationFrame(() => {
+    man.style.left = `${Math.max(8, spot.left - 120)}px`;
+  });
+  const label = document.getElementById("hint-label");
+  if (label) label.textContent = "Tap again to skip";
+  window.setTimeout(() => {
+    if (token !== throwToken) return;
+    document.body.classList.add("windup");
+  }, 420);
+  window.setTimeout(() => {
+    if (token !== throwToken) return;
+    launchSnowball();
+    document.body.classList.add("release");
+  }, 860);
+  window.setTimeout(() => {
+    if (token !== throwToken) return;
+    finishThrow();
+  }, 1500);
+}
+
+function finishThrow() {
+  throwing = false;
+  document.body.classList.remove("is-throwing", "windup", "release");
+  parkSnowman();
+  openCracker();
+}
+
+function skipThrow() {
+  if (performance.now() - throwStartedAt < 500) return;
+  throwToken += 1;
+  throwing = false;
+  document.body.classList.remove("is-throwing", "windup", "release");
+  document.getElementById("snowball").classList.remove("fly");
+  parkSnowman();
+  openCracker();
+}
+
+function parkSnowman() {
+  const man = document.getElementById("snowman");
+  man.style.left = "";
+  man.style.top = "";
+  document.body.classList.add("snowman-rest");
+}
+
+function launchSnowball() {
+  const man = document.getElementById("snowman").getBoundingClientRect();
+  const target = cracker.getBoundingClientRect();
+  const ball = document.getElementById("snowball");
+  const x = man.right - 12;
+  const y = man.top + man.height * 0.46;
+  ball.style.left = `${x}px`;
+  ball.style.top = `${y}px`;
+  ball.style.setProperty("--dx", `${target.left + target.width / 2 - x}px`);
+  ball.style.setProperty("--dy", `${target.top + target.height / 2 - y}px`);
+  ball.classList.remove("fly");
+  void ball.offsetWidth;
+  ball.classList.add("fly");
+}
+
+const carol = document.getElementById("carol");
+const muteBtn = document.getElementById("mute");
+let carolOn = false;
+
+function mutedPref() {
+  try {
+    return localStorage.getItem("aa-xmas-muted") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setMutedPref(muted) {
+  try {
+    localStorage.setItem("aa-xmas-muted", muted ? "1" : "0");
+  } catch {
+    /* private mode */
+  }
+}
+
+function showMute(muted) {
+  muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+  muteBtn.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+  muteBtn.classList.toggle("is-muted", muted);
+}
+
+function fadeCarol() {
+  carol.volume = 0;
+  const started = performance.now();
+  function step(now) {
+    if (carol.muted) return;
+    const t = Math.min(1, (now - started) / 1200);
+    carol.volume = 0.18 * t;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function startCarol() {
+  if (carolOn) return;
+  carolOn = true;
+  const muted = mutedPref();
+  carol.muted = muted;
+  showMute(muted);
+  carol.play().then(() => {
+    if (!muted) fadeCarol();
+  }).catch(() => {});
+}
+
+showMute(mutedPref());
+muteBtn.addEventListener("click", () => {
+  const next = muteBtn.getAttribute("aria-pressed") !== "true";
+  setMutedPref(next);
+  carol.muted = next;
+  showMute(next);
+  if (!next) {
+    carolOn = true;
+    carol.play().then(() => fadeCarol()).catch(() => {});
+  }
+});
 
 function endPull() {
   if (!pulling) return;
@@ -88,7 +246,7 @@ function endPull() {
     return;
   }
   if (maxPull >= 56) {
-    openCracker();
+    requestOpen();
     return;
   }
   cracker.style.setProperty("--pull", "0px");
@@ -96,8 +254,7 @@ function endPull() {
 
 function tensionThenOpen() {
   if (opened) return;
-  cracker.style.setProperty("--pull", "34px");
-  window.setTimeout(() => openCracker(), reduced ? 0 : 140);
+  requestOpen();
 }
 
 function openCracker() {
@@ -185,6 +342,23 @@ function syncPlus() {
   const selected = document.querySelector('#plus-chips [aria-checked="true"]');
   const open = selected?.dataset.value === "Yes, +1";
   document.getElementById("plus-fold").classList.toggle("open", Boolean(open));
+}
+
+function wireEnvelope() {
+  const button = document.getElementById("envelope");
+  const field = button.closest(".note-field");
+  const notes = document.getElementById("notes");
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    if (open) {
+      notes.focus();
+      return;
+    }
+    button.setAttribute("aria-expanded", "true");
+    field.classList.add("is-open");
+    notes.inert = false;
+    window.setTimeout(() => notes.focus(), reduced ? 0 : 460);
+  });
 }
 
 function wireMore() {
