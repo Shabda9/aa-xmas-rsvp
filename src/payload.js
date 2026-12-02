@@ -34,7 +34,7 @@ export const COMING_CHOICES = [
 
 export const PLUS_CHOICES = [
   { label: "Just me", value: "Just me" },
-  { label: "Definitely yes, +1", value: "Yes, +1" },
+  { label: "My partner ❤️", value: "Yes, +1" },
 ];
 
 export const OPTIONS = {

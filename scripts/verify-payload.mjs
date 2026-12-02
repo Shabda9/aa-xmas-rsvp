@@ -46,7 +46,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   PLUS_CHOICES.map((choice) => choice.label),
-  ["Just me", "Definitely yes, +1"],
+  ["Just me", "My partner ❤️"],
 );
 assert.deepEqual(OPTIONS.coming, ["Yes, count me in!", "Sorry, can't make it"]);
 assert.deepEqual(OPTIONS.plusOne, ["Just me", "Yes, +1"]);
