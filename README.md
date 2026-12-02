@@ -49,7 +49,7 @@ Entry IDs were read from the viewform page's `FB_PUBLIC_LOAD_DATA_`.
 | 2 | Are you coming? | `entry.1477040134` | yes | Definitely yes! → `Yes, count me in!` · Can't make it → `Sorry, can't make it` |
 | 3 | Bringing a plus-one? | `entry.1982709309` | no | Just me → `Just me` · Definitely yes, +1 → `Yes, +1` |
 | 4 | Plus-one's name | `entry.123230560` | no | sent only when plus-one is `Yes, +1` and a name was typed |
-| 5 | A note for Ronit sir | `entry.969295205` | no | optional, 300 characters. Sheet title: "Anything else we should know?" |
+| 5 | A note for Ronit | `entry.969295205` | no | optional, 300 characters. Sheet title: "Anything else we should know?" |
 | 6 | Song request | `entry.1356275192` | no | optional, behind "Add a song". Sheet title: "Song request for the party playlist" |
 
 Because the request is `no-cors`, the page cannot read Google's response. If the browser throws (offline), the form stays up with a retry message. Otherwise it shows the thank-you. A real submit writes to the live sheet — use `?preview=1` to try the page without doing that.
