@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-The dev server listens on port **47321**.
+The dev server listens on port **47321**, under `/aa-xmas-rsvp/` so it matches GitHub Pages.
 
-To rehearse the animation and the thank-you without writing a row to the sheet, open `http://127.0.0.1:47321/?preview=1`. The payload is printed in the browser console as `[rsvp] preview — not sent`. Preview still remembers the answer in this browser, the same way a real RSVP does. Add `&reset=1` to forget it.
+To rehearse the animation and the thank-you without writing a row to the sheet, open `http://127.0.0.1:47321/aa-xmas-rsvp/?preview=1`. The payload is printed in the browser console as `[rsvp] preview — not sent`. Preview still remembers the answer in this browser, the same way a real RSVP does. Add `&reset=1` to forget it.
 
 ## Build
 
@@ -21,9 +21,9 @@ To rehearse the animation and the thank-you without writing a row to the sheet, 
 npm run build
 ```
 
-This writes a static site to `dist/`. Upload that folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3, nginx). No environment variables and no server.
+This writes a static site to `dist/`. Asset URLs are rooted at `/aa-xmas-rsvp/`, including the logo, favicon, and Jingle Bells audio.
 
-Asset paths are relative, so `dist/` can be served from a subpath as well as from the domain root.
+Pushing `main` runs `.github/workflows/deploy.yml`, which publishes `dist/` to GitHub Pages: https://shabda9.github.io/aa-xmas-rsvp/
 
 `npm run verify` checks the Google Form payload mapping locally. It does not contact Google.
 
