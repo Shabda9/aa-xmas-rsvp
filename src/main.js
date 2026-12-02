@@ -1,4 +1,4 @@
-import { buildSubmission, COMING_CHOICES, FORM_ACTION, PLUS_CHOICES } from "./payload.js";
+import { buildSubmission, COMING_CHOICES, FORM_ACTION, OPTIONS, PLUS_CHOICES } from "./payload.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const preview = new URLSearchParams(location.search).get("preview") === "1";
@@ -13,6 +13,7 @@ const thanksTitle = document.getElementById("thanks-title");
 const submitBtn = document.getElementById("submit");
 const formError = document.getElementById("form-error");
 const previewNote = document.getElementById("preview-note");
+const RSVP_KEY = "aa-xmas-rsvp";
 
 if (preview) previewNote.hidden = false;
 
@@ -22,8 +23,8 @@ fillRadios(document.getElementById("plus-chips"), PLUS_CHOICES);
 wireCracker();
 wireRadios(document.getElementById("coming-chips"), { allowOff: false });
 wireRadios(document.getElementById("plus-chips"), { allowOff: true, onChange: syncPlus });
-wireMore();
 wireEnvelope();
+wireRemembered();
 form.addEventListener("submit", onSubmit);
 form.addEventListener("input", (event) => {
   const field = event.target.closest("[data-field]");
@@ -420,14 +421,85 @@ function wireEnvelope() {
   });
 }
 
-function wireMore() {
-  const toggle = document.getElementById("more-toggle");
-  const panel = document.getElementById("more-panel");
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    panel.classList.toggle("open", open);
-  });
+function firstName(full) {
+  return String(full || "").trim().split(/\s+/)[0] || "";
+}
+
+function readSaved() {
+  try {
+    const data = JSON.parse(localStorage.getItem(RSVP_KEY) || "null");
+    if (!data || !data.name || !OPTIONS.coming.includes(data.coming)) return null;
+    return { name: String(data.name), coming: data.coming };
+  } catch {
+    return null;
+  }
+}
+
+function writeSaved(fullName, coming) {
+  const name = firstName(fullName);
+  if (!name || !OPTIONS.coming.includes(coming)) return;
+  try {
+    localStorage.setItem(RSVP_KEY, JSON.stringify({ name, coming }));
+  } catch {
+    /* private mode */
+  }
+}
+
+function clearSaved() {
+  try {
+    localStorage.removeItem(RSVP_KEY);
+  } catch {
+    /* private mode */
+  }
+}
+
+function returningCopy(saved) {
+  const declined = saved.coming === "Sorry, can't make it";
+  return declined
+    ? `Thanks for letting us know, ${saved.name}`
+    : `You're already on the list, ${saved.name}!`;
+}
+
+function showReturning(saved) {
+  document.getElementById("scene").hidden = true;
+  document.getElementById("returning-title").textContent = returningCopy(saved);
+  document.getElementById("returning-note").hidden = !preview;
+  document.getElementById("returning").hidden = false;
+  mainEl.classList.add("is-open");
+}
+
+function showForm(prefill) {
+  document.getElementById("returning").hidden = true;
+  document.getElementById("scene").hidden = false;
+  cracker.hidden = true;
+  hint.hidden = true;
+  prize.hidden = false;
+  form.hidden = false;
+  thanks.hidden = true;
+  document.getElementById("thanks-change").hidden = true;
+  mainEl.classList.add("is-open");
+  mainEl.classList.remove("is-done");
+  opened = true;
+  if (prefill?.name) document.getElementById("name").value = prefill.name;
+  if (prefill?.coming) {
+    const chip = document.querySelector(`#coming-chips [data-value="${CSS.escape(prefill.coming)}"]`);
+    if (chip && chip.getAttribute("aria-checked") !== "true") chip.click();
+  }
+  document.getElementById("name").focus();
+}
+
+function changeAnswer() {
+  const saved = readSaved();
+  clearSaved();
+  showForm(saved);
+}
+
+function wireRemembered() {
+  if (preview && new URLSearchParams(location.search).get("reset") === "1") clearSaved();
+  const saved = readSaved();
+  if (saved) showReturning(saved);
+  document.getElementById("change-answer").addEventListener("click", changeAnswer);
+  document.getElementById("thanks-change").addEventListener("click", changeAnswer);
 }
 
 function checkedValue(selector) {
@@ -440,7 +512,6 @@ function readValues() {
     coming: checkedValue("#coming-chips"),
     plusOne: checkedValue("#plus-chips"),
     plusOneName: document.getElementById("plus-name").value,
-    song: document.getElementById("song").value,
     notes: document.getElementById("notes").value,
   };
 }
@@ -506,7 +577,10 @@ async function onSubmit(event) {
         body: result.body,
       });
     }
-    showThanks(checkedValue("#coming-chips"));
+    const coming = checkedValue("#coming-chips");
+    const fullName = document.getElementById("name").value;
+    writeSaved(fullName, coming);
+    showThanks(coming, fullName);
   } catch (error) {
     console.error("[rsvp] send failed", error);
     submitBtn.disabled = false;
@@ -516,12 +590,14 @@ async function onSubmit(event) {
   }
 }
 
-function showThanks(coming) {
+function showThanks(coming, fullName) {
   form.hidden = true;
   thanks.hidden = false;
   mainEl.classList.add("is-done");
+  const first = firstName(fullName);
   const declined = coming === "Sorry, can't make it";
-  thanksTitle.textContent = declined ? "Thanks for letting us know" : "You're on the list! 🎄";
+  thanksTitle.textContent = declined ? `We'll miss you, ${first}` : `See you there, ${first}! 🎄`;
+  document.getElementById("thanks-change").hidden = !preview;
   confettiBurst();
   if (!reduced && !declined) cheer();
 }

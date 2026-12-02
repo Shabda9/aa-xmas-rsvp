@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { COMING_CHOICES, ENTRY, OPTIONS, PLUS_CHOICES, buildSubmission } from "../src/payload.js";
 
-const DROPPED = ["1127713589", "1556367185"];
+const DROPPED = ["1127713589", "1556367185", "1356275192"];
 
 const full = buildSubmission({
   name: "  Ada Lovelace ",
@@ -23,8 +23,9 @@ assert.equal(params.get(`entry.${ENTRY.coming}`), "Yes, count me in!");
 assert.equal(params.get(`entry.${ENTRY.plusOne}`), "Yes, +1");
 assert.ok(raw.includes("%2B1"), "plus sign must be percent-encoded, not a urlencoded space");
 assert.equal(params.get(`entry.${ENTRY.plusOneName}`), "Charles Babbage");
-assert.equal(params.get(`entry.${ENTRY.song}`), "Fairytale of New York");
 assert.equal(params.get(`entry.${ENTRY.notes}`), "Window seat");
+assert.equal(raw.includes("1356275192"), false);
+assert.equal(raw.includes("Fairytale"), false);
 assert.equal(params.get("fvv"), "1");
 for (const id of DROPPED) {
   assert.equal(raw.includes(`entry.${id}`), false, `must not send entry.${id}`);

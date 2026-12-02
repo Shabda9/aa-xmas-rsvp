@@ -63,7 +63,13 @@
         <p class="preview-note" id="preview-note" hidden>Preview only · nothing is sent</p>
       </header>
 
-      <div class="scene">
+      <section class="prize returning" id="returning" hidden>
+        <h2 id="returning-title"></h2>
+        <button type="button" class="change" id="change-answer">Change my answer</button>
+        <p class="returning-note" id="returning-note" hidden>Preview only · remembered in this browser, not sent.</p>
+      </section>
+
+      <div class="scene" id="scene">
         <div
           class="cracker"
           id="cracker"
@@ -188,26 +194,13 @@
               </div>
             </div>
 
-            <div class="more">
-              <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">
-                Add a song
-              </button>
-              <div class="fold" id="more-panel">
-                <div class="more-body">
-                  <div class="field" data-field="song">
-                    <label for="song">Song request</label>
-                    <input id="song" name="song" type="text" maxlength="200" autocomplete="off" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <p class="error form-error" id="form-error" hidden></p>
             <button class="submit" id="submit" type="submit">Send RSVP</button>
           </form>
 
           <div class="thanks" id="thanks" hidden>
             <h2 id="thanks-title">You're on the list! 🎄</h2>
+            <button type="button" class="change" id="thanks-change" hidden>Change my answer</button>
           </div>
         </section>
       </div>

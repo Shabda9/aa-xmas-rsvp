@@ -710,51 +710,6 @@ textarea:focus {
   margin-top: 8px;
 }
 
-.more-toggle {
-  appearance: none;
-  width: 100%;
-  margin: 0;
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.more-toggle::after {
-  content: "+";
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1;
-}
-
-.more-toggle[aria-expanded="true"]::after {
-  content: "-";
-}
-
-.more-toggle:hover {
-  color: var(--ink);
-}
-
-.more-toggle:focus-visible {
-  outline: 2px solid var(--terracotta);
-  outline-offset: 2px;
-}
-
-.more-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 8px;
-}
-
 .field-help {
   margin: 8px 0 0;
   color: var(--muted);
@@ -1326,13 +1281,49 @@ textarea:focus {
   padding: 22px 8px 18px;
 }
 
-.thanks h2 {
+.thanks h2,
+.returning h2 {
   margin: 0;
   font-family: Fraunces, "Instrument Serif", Georgia, serif;
   font-weight: 560;
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   letter-spacing: -0.03em;
   color: var(--ink);
+}
+
+.returning {
+  text-align: center;
+}
+
+.change {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.change:hover {
+  color: var(--ink);
+}
+
+.change:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.returning-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .preview-note {

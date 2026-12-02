@@ -16,7 +16,6 @@ export const ENTRY = {
   coming: "1477040134",
   plusOne: "1982709309",
   plusOneName: "123230560",
-  song: "1356275192",
   notes: "969295205",
 };
 
@@ -51,7 +50,6 @@ function clean(value) {
  *   coming?: string,
  *   plusOne?: string,
  *   plusOneName?: string,
- *   song?: string,
  *   notes?: string,
  * }} values
  * @returns {{ ok: true, body: URLSearchParams } | { ok: false, errors: Record<string, string> }}
@@ -62,7 +60,6 @@ export function buildSubmission(values) {
   const coming = values.coming || "";
   const plusOne = values.plusOne || "";
   const plusOneName = clean(values.plusOneName);
-  const song = clean(values.song);
   const notes = clean(values.notes).slice(0, NOTE_LIMIT);
 
   if (!name) errors.name = "Add your name";
@@ -80,7 +77,6 @@ export function buildSubmission(values) {
   if (plusOne) add(ENTRY.plusOne, plusOne);
   if (plusOne === "Yes, +1" && plusOneName) add(ENTRY.plusOneName, plusOneName);
 
-  if (song) add(ENTRY.song, song);
   if (notes) add(ENTRY.notes, notes);
 
   body.append("fvv", "1");
