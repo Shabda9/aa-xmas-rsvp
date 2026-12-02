@@ -33,21 +33,17 @@ The form is on the page (chips and text fields, not an embed). On submit the bro
 
 `https://docs.google.com/forms/d/e/1FAIpQLSf9UuSIcCD6MIEfmuM6lUTKxQDR4hWt_caqRIK07WMl5b0mIA/formResponse`
 
-with `mode: "no-cors"`. Option values are the form's exact strings. The dietary "Other" answer sends `entry.1127713589=__other_option__` and `entry.1127713589.other_option_response`.
+with `mode: "no-cors"`. The buttons say "Definitely yes!", "Can't make it", and "Definitely yes, +1", and the posted values stay the Google Form's exact strings. Dietary needs (`entry.1127713589`) and drinks (`entry.1556367185`) are not asked and are not sent.
 
 Entry IDs were read from the viewform page's `FB_PUBLIC_LOAD_DATA_`.
 
 | # | Question | Entry ID | Required | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Your name | `entry.31205817` | yes | short text |
-| 2 | Are you coming? | `entry.1477040134` | yes | `Yes, count me in!` · `Maybe` · `Sorry, can't make it` |
-| 3 | Bringing a plus-one? | `entry.1982709309` | no | `Just me` · `Yes, +1` |
+| 2 | Are you coming? | `entry.1477040134` | yes | Definitely yes! → `Yes, count me in!` · Can't make it → `Sorry, can't make it` |
+| 3 | Bringing a plus-one? | `entry.1982709309` | no | Just me → `Just me` · Definitely yes, +1 → `Yes, +1` |
 | 4 | Plus-one's name | `entry.123230560` | no | sent only when plus-one is `Yes, +1` and a name was typed |
-| 5 | Dietary needs | `entry.1127713589` | no | checkboxes, one field per choice. Other uses `__other_option__` plus `.other_option_response` |
-| 6 | Drinks preference | `entry.1556367185` | no | `Beer` · `Wine` · `Bubbly` · `Soft drinks only` |
-| 7 | Song request | `entry.1356275192` | no | short text. Sheet title: "Song request for the party playlist" |
-| 8 | Anything else? | `entry.969295205` | no | paragraph. Sheet title: "Anything else we should know?" |
-
-Dietary choices: `No dietary needs`, `Vegetarian`, `Vegan`, `No seafood`, `No beef`, `No pork`, `Halal`, `Gluten free`, plus Other. "No dietary needs" clears the other dietary chips.
+| 5 | A note for Ronit sir | `entry.969295205` | no | optional, 300 characters. Sheet title: "Anything else we should know?" |
+| 6 | Song request | `entry.1356275192` | no | optional, behind "Add a song". Sheet title: "Song request for the party playlist" |
 
 Because the request is `no-cors`, the page cannot read Google's response. If the browser throws (offline), the form stays up with a retry message. Otherwise it shows the thank-you. A real submit writes to the live sheet — use `?preview=1` to try the page without doing that.

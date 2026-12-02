@@ -1,4 +1,4 @@
-import { buildSubmission, FORM_ACTION, OPTIONS, OTHER, toggleDietary } from "./payload.js";
+import { buildSubmission, COMING_CHOICES, FORM_ACTION, PLUS_CHOICES } from "./payload.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const preview = new URLSearchParams(location.search).get("preview") === "1";
@@ -16,53 +16,34 @@ const previewNote = document.getElementById("preview-note");
 
 if (preview) previewNote.hidden = false;
 
-fillRadios(document.getElementById("coming-chips"), OPTIONS.coming);
-fillRadios(document.getElementById("plus-chips"), OPTIONS.plusOne);
-fillChecks(document.getElementById("dietary-chips"), [
-  ...OPTIONS.dietary,
-  OTHER,
-]);
-fillRadios(document.getElementById("drinks-chips"), OPTIONS.drinks);
+fillRadios(document.getElementById("coming-chips"), COMING_CHOICES);
+fillRadios(document.getElementById("plus-chips"), PLUS_CHOICES);
 
 wireCracker();
 wireRadios(document.getElementById("coming-chips"), { allowOff: false });
 wireRadios(document.getElementById("plus-chips"), { allowOff: true, onChange: syncPlus });
-wireRadios(document.getElementById("drinks-chips"), { allowOff: true });
-wireDietary();
 wireMore();
 form.addEventListener("submit", onSubmit);
 form.addEventListener("input", (event) => {
   const field = event.target.closest("[data-field]");
   if (field) clearError(field.dataset.field);
-  if (event.target.id === "dietary-other") clearError("dietaryOther");
 });
 
 function fillRadios(container, options) {
   container.replaceChildren();
   options.forEach((option, index) => {
+    const value = typeof option === "string" ? option : option.value;
+    const label = typeof option === "string" ? option : option.label;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "chip";
     button.role = "radio";
-    button.dataset.value = option;
-    button.textContent = option;
+    button.dataset.value = value;
+    button.textContent = label;
     button.setAttribute("aria-checked", "false");
     button.tabIndex = index === 0 ? 0 : -1;
     container.appendChild(button);
   });
-}
-
-function fillChecks(container, options) {
-  container.replaceChildren();
-  for (const option of options) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "chip";
-    button.dataset.value = option;
-    button.textContent = option === OTHER ? "Other" : option;
-    button.setAttribute("aria-pressed", "false");
-    container.appendChild(button);
-  }
 }
 
 let opened = false;
@@ -216,40 +197,16 @@ function wireMore() {
   });
 }
 
-function wireDietary() {
-  const group = document.getElementById("dietary-chips");
-  group.addEventListener("click", (event) => {
-    const button = event.target.closest(".chip");
-    if (!button) return;
-    const selected = [...group.querySelectorAll('[aria-pressed="true"]')].map(
-      (chip) => chip.dataset.value,
-    );
-    const next = toggleDietary(selected, button.dataset.value);
-    for (const chip of group.querySelectorAll(".chip")) {
-      chip.setAttribute("aria-pressed", next.includes(chip.dataset.value) ? "true" : "false");
-    }
-    document.getElementById("other-fold").classList.toggle("open", next.includes(OTHER));
-    clearError("dietary");
-    clearError("dietaryOther");
-  });
-}
-
 function checkedValue(selector) {
   return document.querySelector(`${selector} [aria-checked="true"]`)?.dataset.value || "";
 }
 
 function readValues() {
-  const dietary = [...document.querySelectorAll("#dietary-chips [aria-pressed='true']")].map(
-    (chip) => chip.dataset.value,
-  );
   return {
     name: document.getElementById("name").value,
     coming: checkedValue("#coming-chips"),
     plusOne: checkedValue("#plus-chips"),
     plusOneName: document.getElementById("plus-name").value,
-    dietary,
-    dietaryOther: document.getElementById("dietary-other").value,
-    drinks: checkedValue("#drinks-chips"),
     song: document.getElementById("song").value,
     notes: document.getElementById("notes").value,
   };

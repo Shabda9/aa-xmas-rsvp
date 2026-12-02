@@ -104,7 +104,7 @@
 
             <div class="field" data-field="coming">
               <div class="label" id="coming-label">Are you coming? <span class="req"><span class="visually-hidden">(required)</span></span></div>
-              <div class="chips stack" id="coming-chips" role="radiogroup" aria-labelledby="coming-label"></div>
+              <div class="chips grid-2" id="coming-chips" role="radiogroup" aria-labelledby="coming-label"></div>
               <p class="error" data-error="coming" hidden></p>
             </div>
 
@@ -119,37 +119,21 @@
               </div>
             </div>
 
-            <div class="field" data-field="dietary">
-              <div class="label" id="dietary-label">Dietary needs</div>
-              <div class="chips dietary" id="dietary-chips" role="group" aria-labelledby="dietary-label"></div>
-              <div class="fold" id="other-fold">
-                <div>
-                  <label for="dietary-other">Other</label>
-                  <input id="dietary-other" name="dietaryOther" type="text" maxlength="200" autocomplete="off" placeholder="Other dietary need" />
-                  <p class="error" data-error="dietaryOther" hidden></p>
-                </div>
-              </div>
-              <p class="error" data-error="dietary" hidden></p>
-            </div>
-
-            <div class="field" data-field="drinks">
-              <div class="label" id="drinks-label">Drinks preference</div>
-              <div class="chips grid-2" id="drinks-chips" role="radiogroup" aria-labelledby="drinks-label"></div>
+            <div class="field" data-field="notes">
+              <label for="notes">A note for Ronit sir (optional)</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Christmas wishes, a thank-you…"></textarea>
+              <p class="field-help">We'll pass it on anonymously.</p>
             </div>
 
             <div class="more">
               <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">
-                Add a song or a note
+                Add a song
               </button>
               <div class="fold" id="more-panel">
                 <div class="more-body">
                   <div class="field" data-field="song">
                     <label for="song">Song request</label>
                     <input id="song" name="song" type="text" maxlength="200" autocomplete="off" />
-                  </div>
-                  <div class="field" data-field="notes">
-                    <label for="notes">Anything else?</label>
-                    <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
                   </div>
                 </div>
               </div>

@@ -10,54 +10,33 @@
 export const FORM_ACTION =
   "https://docs.google.com/forms/d/e/1FAIpQLSf9UuSIcCD6MIEfmuM6lUTKxQDR4hWt_caqRIK07WMl5b0mIA/formResponse";
 
-/** entry.<id> for each question, in form order. */
+/** entry.<id> for the questions this page sends. */
 export const ENTRY = {
   name: "31205817",
   coming: "1477040134",
   plusOne: "1982709309",
   plusOneName: "123230560",
-  dietary: "1127713589",
-  drinks: "1556367185",
   song: "1356275192",
   notes: "969295205",
 };
 
+/** Visible labels. Values are the Google Form's exact option strings. */
+export const COMING_CHOICES = [
+  { label: "Definitely yes!", value: "Yes, count me in!" },
+  { label: "Can't make it", value: "Sorry, can't make it" },
+];
+
+export const PLUS_CHOICES = [
+  { label: "Just me", value: "Just me" },
+  { label: "Definitely yes, +1", value: "Yes, +1" },
+];
+
 export const OPTIONS = {
-  coming: ["Yes, count me in!", "Maybe", "Sorry, can't make it"],
-  plusOne: ["Just me", "Yes, +1"],
-  dietary: [
-    "No dietary needs",
-    "Vegetarian",
-    "Vegan",
-    "No seafood",
-    "No beef",
-    "No pork",
-    "Halal",
-    "Gluten free",
-  ],
-  drinks: ["Beer", "Wine", "Bubbly", "Soft drinks only"],
+  coming: COMING_CHOICES.map((choice) => choice.value),
+  plusOne: PLUS_CHOICES.map((choice) => choice.value),
 };
 
-/** Checkbox "Other" value. Pair with entry.<id>.other_option_response. */
-export const OTHER = "__other_option__";
-
-const NONE = "No dietary needs";
-
-/**
- * "No dietary needs" is exclusive. Any specific need clears it.
- * Returns a new array; does not mutate the input.
- */
-export function toggleDietary(selected, value) {
-  const current = selected || [];
-  if (value === NONE) {
-    return current.includes(NONE) ? [] : [NONE];
-  }
-  const withoutNone = current.filter((item) => item !== NONE);
-  if (withoutNone.includes(value)) {
-    return withoutNone.filter((item) => item !== value);
-  }
-  return [...withoutNone, value];
-}
+const NOTE_LIMIT = 300;
 
 function clean(value) {
   return String(value || "").trim();
@@ -72,9 +51,6 @@ function clean(value) {
  *   coming?: string,
  *   plusOne?: string,
  *   plusOneName?: string,
- *   dietary?: string[],
- *   dietaryOther?: string,
- *   drinks?: string,
  *   song?: string,
  *   notes?: string,
  * }} values
@@ -86,26 +62,12 @@ export function buildSubmission(values) {
   const coming = values.coming || "";
   const plusOne = values.plusOne || "";
   const plusOneName = clean(values.plusOneName);
-  const dietary = Array.isArray(values.dietary) ? values.dietary : [];
-  const dietaryOther = clean(values.dietaryOther);
-  const drinks = values.drinks || "";
   const song = clean(values.song);
-  const notes = clean(values.notes);
+  const notes = clean(values.notes).slice(0, NOTE_LIMIT);
 
   if (!name) errors.name = "Add your name";
   if (!OPTIONS.coming.includes(coming)) errors.coming = "Let us know if you're coming";
   if (plusOne && !OPTIONS.plusOne.includes(plusOne)) errors.plusOne = "Choose one";
-  if (drinks && !OPTIONS.drinks.includes(drinks)) errors.drinks = "Choose a drink";
-
-  for (const item of dietary) {
-    if (item !== OTHER && !OPTIONS.dietary.includes(item)) {
-      errors.dietary = "Choose a listed option";
-      break;
-    }
-  }
-  if (dietary.includes(OTHER) && !dietaryOther) {
-    errors.dietaryOther = "Add the other dietary need";
-  }
 
   if (Object.keys(errors).length) return { ok: false, errors };
 
@@ -118,16 +80,6 @@ export function buildSubmission(values) {
   if (plusOne) add(ENTRY.plusOne, plusOne);
   if (plusOne === "Yes, +1" && plusOneName) add(ENTRY.plusOneName, plusOneName);
 
-  for (const item of dietary) {
-    if (item === OTHER) {
-      add(ENTRY.dietary, OTHER);
-      body.append(`entry.${ENTRY.dietary}.other_option_response`, dietaryOther);
-    } else {
-      add(ENTRY.dietary, item);
-    }
-  }
-
-  if (drinks) add(ENTRY.drinks, drinks);
   if (song) add(ENTRY.song, song);
   if (notes) add(ENTRY.notes, notes);
 
