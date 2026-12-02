@@ -46,6 +46,7 @@ Entry IDs were read from the viewform page's `FB_PUBLIC_LOAD_DATA_`.
 | # | Question | Entry ID | Required | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Your name | `entry.31205817` | yes | short text |
+|   | Contact number | `entry.808368700` | no | optional, after your name. Placeholder `04xx xxx xxx` |
 | 2 | Are you coming? | `entry.1477040134` | yes | Definitely yes! → `Yes, count me in!` · Can't make it → `Sorry, can't make it` |
 | 3 | Bringing a plus-one? | `entry.1982709309` | no | Just me → `Just me` · Definitely yes, +1 → `Yes, +1` |
 | 4 | Plus-one's name | `entry.123230560` | no | sent only when plus-one is `Yes, +1` and a name was typed |

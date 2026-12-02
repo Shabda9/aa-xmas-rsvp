@@ -704,6 +704,12 @@ textarea:focus {
 .fold > div {
   overflow: hidden;
   min-height: 0;
+  padding: 4px 4px 2px;
+  margin: 0 -4px;
+}
+
+.fold.open > div {
+  overflow: visible;
 }
 
 .fold label {
@@ -750,7 +756,7 @@ textarea:focus {
 
 .note-field.is-rising .mail-stage {
   height: var(--rise-h);
-  overflow: visible;
+  overflow: hidden;
   transition: height 0.55s cubic-bezier(0.22, 0.8, 0.2, 1) 0.28s;
 }
 
@@ -824,16 +830,16 @@ textarea:focus {
 
 .note-field.is-rising .flap {
   z-index: 1;
-  transform: rotateX(-168deg);
+  transform: rotateX(-130deg);
   transition:
     transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.4s ease,
-    z-index 0s linear 0.4s;
+    z-index 0s linear;
 }
 
 .pocket {
   z-index: 3;
-  height: 86px;
+  height: 100px;
   background-color: #102044;
   background-image:
     radial-gradient(circle, rgba(255, 106, 26, 0.5) 0.75px, transparent 1.1px),
@@ -1045,6 +1051,7 @@ textarea:focus {
 }
 
 .note-field.is-rising .env-shine {
+  z-index: 0;
   opacity: 0;
 }
 
@@ -1094,16 +1101,9 @@ textarea:focus {
 .note-field.is-open .seal-bits,
 .note-field.is-open .envelope {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-}
-
-.note-field.is-open .env-back,
-.note-field.is-open .pocket,
-.note-field.is-open .env-shine,
-.note-field.is-open .wax,
-.note-field.is-open .seal-bits,
-.note-field.is-open .envelope {
-  transition: opacity 0.22s ease;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
 }
 
 .note-field.is-open .envelope-caption {

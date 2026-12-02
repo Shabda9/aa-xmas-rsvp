@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { COMING_CHOICES, ENTRY, OPTIONS, PLUS_CHOICES, buildSubmission } from "../src/payload.js";
+import { COMING_CHOICES, CONTACT_ENTRY_ID, ENTRY, OPTIONS, PLUS_CHOICES, buildSubmission } from "../src/payload.js";
 
 const DROPPED = ["1127713589", "1556367185", "1356275192"];
 
@@ -10,6 +10,7 @@ const full = buildSubmission({
   plusOneName: " Charles Babbage ",
   song: " Fairytale of New York ",
   notes: " Window seat ",
+  contact: " 0412 345 678 ",
   dietary: ["Vegetarian"],
   drinks: "Bubbly",
 });
@@ -26,6 +27,12 @@ assert.equal(params.get(`entry.${ENTRY.plusOneName}`), "Charles Babbage");
 assert.equal(params.get(`entry.${ENTRY.notes}`), "Window seat");
 assert.equal(raw.includes("1356275192"), false);
 assert.equal(raw.includes("Fairytale"), false);
+assert.equal(typeof CONTACT_ENTRY_ID, "string");
+assert.equal(CONTACT_ENTRY_ID, "808368700");
+assert.equal(ENTRY.contact, CONTACT_ENTRY_ID);
+assert.equal(params.get(`entry.${CONTACT_ENTRY_ID}`), "0412 345 678");
+const blankPhone = buildSubmission({ name: "A", coming: "Yes, count me in!", contact: "   " });
+assert.equal(new URLSearchParams(blankPhone.body.toString()).has(`entry.${CONTACT_ENTRY_ID}`), false);
 assert.equal(params.get("fvv"), "1");
 for (const id of DROPPED) {
   assert.equal(raw.includes(`entry.${id}`), false, `must not send entry.${id}`);

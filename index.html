@@ -141,6 +141,20 @@
               <p class="error" data-error="name" hidden></p>
             </div>
 
+            <div class="field" data-field="contact">
+              <label for="contact">Contact number</label>
+              <input
+                id="contact"
+                name="contact"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                maxlength="30"
+                placeholder="04xx xxx xxx"
+              />
+              <p class="field-help">So the host can reach you on the night</p>
+            </div>
+
             <div class="field" data-field="coming">
               <div class="label" id="coming-label">Are you coming? <span class="req"><span class="visually-hidden">(required)</span></span></div>
               <div class="chips grid-2" id="coming-chips" role="radiogroup" aria-labelledby="coming-label"></div>

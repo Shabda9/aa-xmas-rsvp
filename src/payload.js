@@ -10,12 +10,19 @@
 export const FORM_ACTION =
   "https://docs.google.com/forms/d/e/1FAIpQLSf9UuSIcCD6MIEfmuM6lUTKxQDR4hWt_caqRIK07WMl5b0mIA/formResponse";
 
+/**
+ * Optional contact number. Read from the live form's FB_PUBLIC_LOAD_DATA_.
+ * An empty string would keep the field on the page without posting it.
+ */
+export const CONTACT_ENTRY_ID = "808368700";
+
 /** entry.<id> for the questions this page sends. */
 export const ENTRY = {
   name: "31205817",
   coming: "1477040134",
   plusOne: "1982709309",
   plusOneName: "123230560",
+  contact: CONTACT_ENTRY_ID,
   notes: "969295205",
 };
 
@@ -50,6 +57,7 @@ function clean(value) {
  *   coming?: string,
  *   plusOne?: string,
  *   plusOneName?: string,
+ *   contact?: string,
  *   notes?: string,
  * }} values
  * @returns {{ ok: true, body: URLSearchParams } | { ok: false, errors: Record<string, string> }}
@@ -60,6 +68,7 @@ export function buildSubmission(values) {
   const coming = values.coming || "";
   const plusOne = values.plusOne || "";
   const plusOneName = clean(values.plusOneName);
+  const contact = clean(values.contact);
   const notes = clean(values.notes).slice(0, NOTE_LIMIT);
 
   if (!name) errors.name = "Add your name";
@@ -76,6 +85,7 @@ export function buildSubmission(values) {
 
   if (plusOne) add(ENTRY.plusOne, plusOne);
   if (plusOne === "Yes, +1" && plusOneName) add(ENTRY.plusOneName, plusOneName);
+  if (CONTACT_ENTRY_ID && contact) add(CONTACT_ENTRY_ID, contact);
 
   if (notes) add(ENTRY.notes, notes);
 

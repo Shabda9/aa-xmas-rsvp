@@ -366,9 +366,9 @@ function wireEnvelope() {
 
   function measure() {
     const sheet = letter.querySelector(".letter-sheet");
-    const height = Math.max(120, Math.ceil(sheet.getBoundingClientRect().height));
+    const height = Math.max(140, Math.ceil(sheet.getBoundingClientRect().height));
     field.style.setProperty("--letter-h", `${height}px`);
-    field.style.setProperty("--rise-h", `${height + 50}px`);
+    field.style.setProperty("--rise-h", `${height + 76}px`);
   }
 
   function open() {
@@ -512,6 +512,7 @@ function readValues() {
     coming: checkedValue("#coming-chips"),
     plusOne: checkedValue("#plus-chips"),
     plusOneName: document.getElementById("plus-name").value,
+    contact: document.getElementById("contact").value,
     notes: document.getElementById("notes").value,
   };
 }
