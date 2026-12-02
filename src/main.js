@@ -142,7 +142,7 @@ function burstScraps() {
   if (reduced) return;
   const layer = cracker.querySelector(".scraps");
   layer.replaceChildren();
-  const colors = ["#8e1e2d", "#f4e7cc", "#e6c97a", "#1c4634", "#c44756", "#fbf6ec"];
+  const colors = ["#071835", "#ff6a1a", "#1b2152", "#f15f22", "#e85a0c", "#f6f7fa"];
   for (let i = 0; i < 18; i += 1) {
     const scrap = document.createElement("i");
     const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.45;
@@ -399,7 +399,7 @@ function confettiBurst() {
   const rect = thanks.getBoundingClientRect();
   const originX = rect.left + rect.width / 2;
   const originY = rect.top + rect.height / 2;
-  const colors = ["#8e1e2d", "#1c4634", "#e6c97a", "#fbf6ec", "#c44756", "#2f6b4f"];
+  const colors = ["#071835", "#ff6a1a", "#1b2152", "#f15f22", "#0a1a30", "#e85a0c"];
   const pieces = Array.from({ length: 64 }, () => ({
     x: originX,
     y: originY,
