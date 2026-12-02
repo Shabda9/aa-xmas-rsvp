@@ -180,7 +180,7 @@ h1 {
 
 .cracker.is-open {
   cursor: default;
-  height: 132px;
+  height: 88px;
 }
 
 .half {
@@ -207,11 +207,11 @@ h1 {
 }
 
 .cracker.is-open .half.left {
-  transform: translateX(calc(-18px - 3vw)) rotate(-8deg) scale(0.94);
+  transform: translateX(-8px) rotate(-3deg) scale(0.7);
 }
 
 .cracker.is-open .half.right {
-  transform: translateX(calc(18px + 3vw)) rotate(8deg) scale(0.94);
+  transform: translateX(8px) rotate(3deg) scale(0.7);
 }
 
 .half-inner {
@@ -479,15 +479,16 @@ main.is-open .hint {
 
 .prize {
   color-scheme: light;
-  width: min(440px, 94vw);
-  margin-top: 10px;
+  width: min(420px, calc(100% - 16px));
+  margin-top: 24px;
   position: relative;
+  z-index: 1;
   color: var(--ink);
   background: #fff;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   box-shadow: 0 16px 40px rgba(7, 24, 53, 0.08);
-  padding: 32px 18px 16px;
+  padding: 24px;
   animation: unroll 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -496,40 +497,22 @@ main.is-open .hint {
   to { opacity: 1; transform: none; }
 }
 
-.seal {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  width: 56px;
-  height: 56px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--terracotta);
-  color: #fff;
-  font-family: Fraunces, "Instrument Serif", Georgia, serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  box-shadow: 0 8px 16px rgba(255, 106, 26, 0.28);
-}
-
 form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 24px;
 }
 
 .field label,
 .field .label,
 .fold label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.75rem;
+  margin: 0 0 8px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
 }
 
 .req::after {
@@ -539,25 +522,43 @@ form {
 }
 
 .chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 8px;
+}
+
+.chips.stack {
+  grid-template-columns: 1fr;
+}
+
+.chips.grid-2,
+.chips.dietary {
+  grid-template-columns: 1fr 1fr;
+}
+
+.chips.dietary .chip[data-value="No dietary needs"] {
+  grid-column: 1 / -1;
 }
 
 .chip {
   appearance: none;
+  width: 100%;
+  min-height: 40px;
   border: 1px solid var(--hairline);
   background: #fff;
   color: var(--ink);
   border-radius: var(--radius);
   padding: 8px 12px;
-  font-size: 0.95rem;
+  font-size: 15px;
   line-height: 1.2;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .chip:hover {
-  border-color: var(--terracotta);
+  border-color: var(--ink);
 }
 
 .chip[aria-checked="true"],
@@ -580,16 +581,19 @@ form {
 input,
 textarea {
   width: 100%;
+  height: 48px;
   border: 1px solid var(--hairline);
   background: #fff;
   border-radius: var(--radius);
-  padding: 11px 12px;
+  padding: 0 16px;
   color: var(--ink);
   font-size: 16px;
 }
 
 textarea {
-  min-height: 72px;
+  height: auto;
+  min-height: 96px;
+  padding: 12px 16px;
   resize: vertical;
 }
 
@@ -623,6 +627,51 @@ textarea:focus {
   margin-top: 8px;
 }
 
+.more-toggle {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.more-toggle::after {
+  content: "+";
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.more-toggle[aria-expanded="true"]::after {
+  content: "-";
+}
+
+.more-toggle:hover {
+  color: var(--ink);
+}
+
+.more-toggle:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
 .error {
   margin: 6px 0 0;
   color: var(--destructive);
@@ -647,9 +696,10 @@ textarea:focus {
 .submit {
   appearance: none;
   width: 100%;
+  height: 48px;
   border: 0;
   border-radius: 999px;
-  padding: 13px 16px;
+  padding: 0 16px;
   background: var(--terracotta);
   color: #fff;
   font-weight: 600;
@@ -727,15 +777,15 @@ textarea:focus {
   }
 
   .cracker.is-open {
-    height: 108px;
+    height: 72px;
   }
 
   .cracker.is-open .half.left {
-    transform: translateX(-12px) rotate(-7deg) scale(0.92);
+    transform: translateX(-4px) rotate(-3deg) scale(0.64);
   }
 
   .cracker.is-open .half.right {
-    transform: translateX(12px) rotate(7deg) scale(0.92);
+    transform: translateX(4px) rotate(3deg) scale(0.64);
   }
 
   .half-inner {
@@ -781,17 +831,12 @@ textarea:focus {
     height: 64px;
   }
 
-  .chips.coming .chip {
-    flex: 1 1 100%;
-    text-align: center;
-  }
-
   h1 {
     font-size: clamp(2.4rem, 12vw, 3.2rem);
   }
 
   .prize {
-    padding: 30px 14px 14px;
+    padding: 16px;
   }
 }
 

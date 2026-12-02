@@ -29,6 +29,7 @@ wireRadios(document.getElementById("coming-chips"), { allowOff: false });
 wireRadios(document.getElementById("plus-chips"), { allowOff: true, onChange: syncPlus });
 wireRadios(document.getElementById("drinks-chips"), { allowOff: true });
 wireDietary();
+wireMore();
 form.addEventListener("submit", onSubmit);
 form.addEventListener("input", (event) => {
   const field = event.target.closest("[data-field]");
@@ -203,6 +204,16 @@ function syncPlus() {
   const selected = document.querySelector('#plus-chips [aria-checked="true"]');
   const open = selected?.dataset.value === "Yes, +1";
   document.getElementById("plus-fold").classList.toggle("open", Boolean(open));
+}
+
+function wireMore() {
+  const toggle = document.getElementById("more-toggle");
+  const panel = document.getElementById("more-panel");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.classList.toggle("open", open);
+  });
 }
 
 function wireDietary() {

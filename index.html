@@ -95,7 +95,6 @@
         </p>
 
         <section class="prize" id="prize" hidden>
-          <div class="seal" aria-hidden="true">RSVP</div>
           <form id="rsvp" novalidate>
             <div class="field" data-field="name">
               <label for="name">Your name <span class="req"><span class="visually-hidden">(required)</span></span></label>
@@ -105,13 +104,13 @@
 
             <div class="field" data-field="coming">
               <div class="label" id="coming-label">Are you coming? <span class="req"><span class="visually-hidden">(required)</span></span></div>
-              <div class="chips coming" id="coming-chips" role="radiogroup" aria-labelledby="coming-label"></div>
+              <div class="chips stack" id="coming-chips" role="radiogroup" aria-labelledby="coming-label"></div>
               <p class="error" data-error="coming" hidden></p>
             </div>
 
             <div class="field" data-field="plusOne">
               <div class="label" id="plus-label">Bringing a plus-one?</div>
-              <div class="chips" id="plus-chips" role="radiogroup" aria-labelledby="plus-label"></div>
+              <div class="chips grid-2" id="plus-chips" role="radiogroup" aria-labelledby="plus-label"></div>
               <div class="fold" id="plus-fold">
                 <div>
                   <label for="plus-name">Plus-one's name</label>
@@ -122,7 +121,7 @@
 
             <div class="field" data-field="dietary">
               <div class="label" id="dietary-label">Dietary needs</div>
-              <div class="chips" id="dietary-chips" role="group" aria-labelledby="dietary-label"></div>
+              <div class="chips dietary" id="dietary-chips" role="group" aria-labelledby="dietary-label"></div>
               <div class="fold" id="other-fold">
                 <div>
                   <label for="dietary-other">Other</label>
@@ -135,17 +134,25 @@
 
             <div class="field" data-field="drinks">
               <div class="label" id="drinks-label">Drinks preference</div>
-              <div class="chips" id="drinks-chips" role="radiogroup" aria-labelledby="drinks-label"></div>
+              <div class="chips grid-2" id="drinks-chips" role="radiogroup" aria-labelledby="drinks-label"></div>
             </div>
 
-            <div class="field" data-field="song">
-              <label for="song">Song request</label>
-              <input id="song" name="song" type="text" maxlength="200" autocomplete="off" />
-            </div>
-
-            <div class="field" data-field="notes">
-              <label for="notes">Anything else?</label>
-              <textarea id="notes" name="notes" rows="2" maxlength="1000"></textarea>
+            <div class="more">
+              <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-panel">
+                Add a song or a note
+              </button>
+              <div class="fold" id="more-panel">
+                <div class="more-body">
+                  <div class="field" data-field="song">
+                    <label for="song">Song request</label>
+                    <input id="song" name="song" type="text" maxlength="200" autocomplete="off" />
+                  </div>
+                  <div class="field" data-field="notes">
+                    <label for="notes">Anything else?</label>
+                    <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <p class="error form-error" id="form-error" hidden></p>
