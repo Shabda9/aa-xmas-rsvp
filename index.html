@@ -113,6 +113,8 @@
             </svg>
           </div>
           <div class="flash" aria-hidden="true"></div>
+          <div class="crown" aria-hidden="true"></div>
+          <div class="bang" aria-hidden="true">BANG</div>
           <div class="scraps" aria-hidden="true"></div>
         </div>
 
@@ -151,33 +153,37 @@
             </div>
 
             <div class="field note-field" data-field="notes">
-              <div class="note-row">
-                <div class="note-copy">
-                  <p class="note-ask" id="note-ask">Any messages for Ronit sir?</p>
-                  <p class="field-help note-help">We'll pass it on anonymously.</p>
-                </div>
-                <button
-                  type="button"
-                  class="envelope"
-                  id="envelope"
-                  aria-expanded="false"
-                  aria-controls="note-card"
-                  aria-labelledby="note-ask"
-                >
-                  <span class="visually-hidden">Open a note for Ronit sir</span>
-                  <span class="flap" aria-hidden="true"></span>
-                  <span class="pocket" aria-hidden="true"></span>
-                  <span class="wax" aria-hidden="true"><i></i><i></i></span>
-                  <span class="seal-bits" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                </button>
-              </div>
-              <div class="note-reveal" id="note-card">
-                <div>
-                  <div class="note-card">
-                    <label class="visually-hidden" for="notes">A note for Ronit sir</label>
-                    <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Christmas wishes, a thank-you…" inert></textarea>
+              <div class="mail">
+                <div class="mail-stage">
+                  <div class="env-back" aria-hidden="true"></div>
+                  <div class="flap" aria-hidden="true"></div>
+                  <div class="letter" id="note-card" inert>
+                    <div class="letter-sheet">
+                      <label class="visually-hidden" for="notes">A note for Ronit sir</label>
+                      <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Christmas wishes, a thank-you…"></textarea>
+                      <div class="letter-foot">
+                        <p>We'll pass it on anonymously.</p>
+                        <button type="button" class="letter-close" id="letter-close">Close</button>
+                      </div>
+                    </div>
                   </div>
+                  <div class="pocket" aria-hidden="true"></div>
+                  <div class="env-shine" aria-hidden="true">
+                    <span class="shimmer"></span>
+                  </div>
+                  <span class="wax" aria-hidden="true"><span>AA</span><i></i><i></i></span>
+                  <span class="seal-bits" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <button
+                    type="button"
+                    class="envelope"
+                    id="envelope"
+                    aria-expanded="false"
+                    aria-controls="note-card"
+                  >
+                    <span class="visually-hidden">Write a note to Ronit sir</span>
+                  </button>
                 </div>
+                <p class="envelope-caption" aria-hidden="true">Tap to write a note to Ronit sir</p>
               </div>
             </div>
 
@@ -204,6 +210,10 @@
           </div>
         </section>
       </div>
+      <p class="credit">
+        Music: Jingle Bells by Kevin MacLeod (incompetech.com),
+        <a href="https://creativecommons.org/licenses/by/3.0/" rel="license">CC BY 3.0</a>
+      </p>
     </main>
 
     <canvas id="confetti" aria-hidden="true"></canvas>

@@ -262,18 +262,28 @@ function openCracker() {
   opened = true;
   cracker.classList.remove("dragging");
   cracker.classList.add("is-open");
+  if (!reduced) {
+    cracker.style.setProperty("--pull", "22px");
+    cracker.classList.add("is-pop");
+    document.body.classList.add("is-shaking");
+    window.setTimeout(() => document.body.classList.remove("is-shaking"), 420);
+  }
   mainEl.classList.add("is-open");
   cracker.setAttribute("aria-expanded", "true");
   cracker.tabIndex = -1;
   hint.hidden = true;
   crackSound();
   burstScraps();
-  prize.hidden = false;
+  const reveal = () => {
+    prize.hidden = false;
+  };
+  if (reduced) reveal();
+  else window.setTimeout(reveal, 260);
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   if (!coarse) {
     window.setTimeout(() => {
       document.getElementById("name").focus({ preventScroll: true });
-    }, reduced ? 0 : 520);
+    }, reduced ? 0 : 700);
   }
 }
 
@@ -347,17 +357,66 @@ function syncPlus() {
 function wireEnvelope() {
   const button = document.getElementById("envelope");
   const field = button.closest(".note-field");
+  const letter = document.getElementById("note-card");
   const notes = document.getElementById("notes");
-  button.addEventListener("click", () => {
-    const open = button.getAttribute("aria-expanded") === "true";
-    if (open) {
+  const closeBtn = document.getElementById("letter-close");
+  let timer = 0;
+  let generation = 0;
+
+  function measure() {
+    const sheet = letter.querySelector(".letter-sheet");
+    const height = Math.max(120, Math.ceil(sheet.getBoundingClientRect().height));
+    field.style.setProperty("--letter-h", `${height}px`);
+    field.style.setProperty("--rise-h", `${height + 50}px`);
+  }
+
+  function open() {
+    const token = ++generation;
+    measure();
+    field.classList.remove("is-closing");
+    button.setAttribute("aria-expanded", "true");
+    button.tabIndex = -1;
+    letter.inert = false;
+    field.classList.add("is-rising");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      if (token !== generation) return;
+      field.classList.add("is-open");
       notes.focus();
+    }, reduced ? 0 : 880);
+  }
+
+  function close() {
+    const token = ++generation;
+    window.clearTimeout(timer);
+    button.setAttribute("aria-expanded", "false");
+    if (reduced) {
+      field.classList.remove("is-open", "is-rising", "is-closing");
+      letter.inert = true;
+      button.tabIndex = 0;
+      button.focus();
       return;
     }
-    button.setAttribute("aria-expanded", "true");
-    field.classList.add("is-open");
-    notes.inert = false;
-    window.setTimeout(() => notes.focus(), reduced ? 0 : 460);
+    field.classList.add("is-closing");
+    timer = window.setTimeout(() => {
+      if (token !== generation) return;
+      field.classList.remove("is-open", "is-rising", "is-closing");
+      letter.inert = true;
+      button.tabIndex = 0;
+      button.focus();
+    }, 1200);
+  }
+
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-expanded") === "true") return;
+    open();
+  });
+  closeBtn.addEventListener("click", close);
+  letter.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
   });
 }
 
