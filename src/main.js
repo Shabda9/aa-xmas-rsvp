@@ -6,7 +6,8 @@ const preview = params.get("preview") === "1";
 
 const cracker = document.getElementById("cracker");
 const mainEl = document.getElementById("main");
-const hint = document.getElementById("hint");
+const cues = document.getElementById("cues");
+const snowmanCall = document.getElementById("snowman-call");
 const prize = document.getElementById("prize");
 const form = document.getElementById("rsvp");
 const thanks = document.getElementById("thanks");
@@ -67,6 +68,7 @@ function wireCracker() {
     pulling = true;
     maxPull = 0;
     startX = event.clientX;
+    cracker.classList.remove("is-tugging");
     cracker.classList.add("dragging");
     cracker.setPointerCapture(event.pointerId);
   });
@@ -81,13 +83,13 @@ function wireCracker() {
   cracker.addEventListener("pointerup", endPull);
   cracker.addEventListener("pointercancel", endPull);
 
-  hint.addEventListener("click", () => {
+  snowmanCall.addEventListener("click", () => {
     if (opened) return;
     if (throwing) {
       skipThrow();
       return;
     }
-    tensionThenOpen();
+    requestOpen();
   });
 
   cracker.addEventListener("keydown", (event) => {
@@ -101,6 +103,19 @@ function wireCracker() {
     tensionThenOpen();
   });
 }
+
+let tugTimer = 0;
+function armIdleTug() {
+  if (reduced) return;
+  const play = () => {
+    if (opened || pulling || throwing || cracker.classList.contains("dragging") || cracker.classList.contains("is-open")) return;
+    cracker.classList.add("is-tugging");
+    window.setTimeout(() => cracker.classList.remove("is-tugging"), 1200);
+  };
+  window.setTimeout(play, 1600);
+  tugTimer = window.setInterval(play, 4600);
+}
+armIdleTug();
 
 let throwing = false;
 let throwToken = 0;
@@ -142,7 +157,6 @@ function startThrow() {
   requestAnimationFrame(() => {
     man.style.left = `${Math.max(8, spot.left - 120)}px`;
   });
-  if (hint) hint.textContent = "Tap again to skip";
   window.setTimeout(() => {
     if (token !== throwToken) return;
     document.body.classList.add("windup");
@@ -267,11 +281,16 @@ function endPull() {
   pulling = false;
   cracker.classList.remove("dragging");
   const pulled = maxPull;
-  if (pulled < 10 || pulled >= 56) {
-    tensionThenOpen();
+  if (pulled < 10) {
+    shutCracker();
+    requestOpen();
     return;
   }
-  shutCracker();
+  if (pulled >= 56) {
+    openByStretch();
+    return;
+  }
+  cracker.style.setProperty("--pull", "0px");
 }
 
 function tensionThenOpen() {
@@ -279,13 +298,21 @@ function tensionThenOpen() {
   requestOpen();
 }
 
+function openByStretch() {
+  if (opened || throwing) return;
+  startCarol();
+  openCracker();
+}
+
 function openCracker() {
   if (opened) return;
   opened = true;
-  cracker.classList.remove("dragging");
+  window.clearInterval(tugTimer);
+  cracker.classList.remove("dragging", "is-tugging");
   cracker.classList.add("is-struck", "is-open");
   if (!reduced) {
-    cracker.style.setProperty("--pull", "22px");
+    const current = parseFloat(cracker.style.getPropertyValue("--pull")) || 0;
+    if (current < 12) cracker.style.setProperty("--pull", "0px");
     cracker.classList.add("is-pop");
     document.body.classList.add("is-shaking");
     window.setTimeout(() => document.body.classList.remove("is-shaking"), 420);
@@ -293,7 +320,7 @@ function openCracker() {
   mainEl.classList.add("is-open");
   cracker.setAttribute("aria-expanded", "true");
   cracker.tabIndex = -1;
-  hint.hidden = true;
+  cues.hidden = true;
   crackSound();
   burstScraps();
   const reveal = () => {
@@ -493,7 +520,7 @@ function showForm(prefill) {
   document.getElementById("returning").hidden = true;
   document.getElementById("scene").hidden = false;
   cracker.hidden = true;
-  hint.hidden = true;
+  cues.hidden = true;
   prize.hidden = false;
   form.hidden = false;
   thanks.hidden = true;
