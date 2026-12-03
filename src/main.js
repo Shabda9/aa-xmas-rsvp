@@ -1,7 +1,8 @@
 import { buildSubmission, COMING_CHOICES, FORM_ACTION, OPTIONS, PLUS_CHOICES } from "./payload.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const preview = new URLSearchParams(location.search).get("preview") === "1";
+const params = new URLSearchParams(location.search);
+const preview = params.get("preview") === "1";
 
 const cracker = document.getElementById("cracker");
 const mainEl = document.getElementById("main");
@@ -16,6 +17,9 @@ const previewNote = document.getElementById("preview-note");
 const RSVP_KEY = "aa-xmas-rsvp";
 
 if (preview) previewNote.hidden = false;
+
+const design = (params.get("cracker") || "").toLowerCase();
+if (["a", "b", "c", "d"].includes(design)) cracker.dataset.design = design;
 
 fillRadios(document.getElementById("coming-chips"), COMING_CHOICES);
 fillRadios(document.getElementById("plus-chips"), PLUS_CHOICES);
@@ -77,6 +81,15 @@ function wireCracker() {
   cracker.addEventListener("pointerup", endPull);
   cracker.addEventListener("pointercancel", endPull);
 
+  hint.addEventListener("click", () => {
+    if (opened) return;
+    if (throwing) {
+      skipThrow();
+      return;
+    }
+    tensionThenOpen();
+  });
+
   cracker.addEventListener("keydown", (event) => {
     if (opened) return;
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -93,8 +106,16 @@ let throwing = false;
 let throwToken = 0;
 let throwStartedAt = 0;
 
+function shutCracker() {
+  cracker.classList.add("snap-shut");
+  cracker.style.setProperty("--pull", "0px");
+  void cracker.offsetWidth;
+  cracker.classList.remove("snap-shut");
+}
+
 function requestOpen() {
   if (opened) return;
+  if (!throwing) shutCracker();
   startCarol();
   if (reduced) {
     parkSnowman();
@@ -121,8 +142,7 @@ function startThrow() {
   requestAnimationFrame(() => {
     man.style.left = `${Math.max(8, spot.left - 120)}px`;
   });
-  const label = document.getElementById("hint-label");
-  if (label) label.textContent = "Tap again to skip";
+  if (hint) hint.textContent = "Tap again to skip";
   window.setTimeout(() => {
     if (token !== throwToken) return;
     document.body.classList.add("windup");
@@ -132,6 +152,10 @@ function startThrow() {
     launchSnowball();
     document.body.classList.add("release");
   }, 860);
+  window.setTimeout(() => {
+    if (token !== throwToken) return;
+    cracker.classList.add("is-struck");
+  }, 1320);
   window.setTimeout(() => {
     if (token !== throwToken) return;
     finishThrow();
@@ -242,15 +266,12 @@ function endPull() {
   if (!pulling) return;
   pulling = false;
   cracker.classList.remove("dragging");
-  if (maxPull < 10) {
+  const pulled = maxPull;
+  if (pulled < 10 || pulled >= 56) {
     tensionThenOpen();
     return;
   }
-  if (maxPull >= 56) {
-    requestOpen();
-    return;
-  }
-  cracker.style.setProperty("--pull", "0px");
+  shutCracker();
 }
 
 function tensionThenOpen() {
@@ -262,7 +283,7 @@ function openCracker() {
   if (opened) return;
   opened = true;
   cracker.classList.remove("dragging");
-  cracker.classList.add("is-open");
+  cracker.classList.add("is-struck", "is-open");
   if (!reduced) {
     cracker.style.setProperty("--pull", "22px");
     cracker.classList.add("is-pop");
@@ -495,7 +516,7 @@ function changeAnswer() {
 }
 
 function wireRemembered() {
-  if (preview && new URLSearchParams(location.search).get("reset") === "1") clearSaved();
+  if (preview && params.get("reset") === "1") clearSaved();
   const saved = readSaved();
   if (saved) showReturning(saved);
   document.getElementById("change-answer").addEventListener("click", changeAnswer);
